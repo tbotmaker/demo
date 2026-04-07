@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>    
+    <meta charset="UTF-8">    
+    <title>Number Input</title>    
+    <style>    
+        body {    
+            font-family: Arial, sans-serif;    
+            display: flex;    
+            justify-content: center;    
+            align-items: center;    
+            height: 100vh;    
+            background-color: #f5f5f5;    
+        }    
+        .box {    
+            background: white;    
+            padding: 20px 30px;    
+            border-radius: 10px;    
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);    
+            text-align: center;    
+        }    
+        input {    
+            padding: 10px;    
+            margin-top: 10px;    
+            width: 200px;    
+            font-size: 16px;    
+        }    
+        button {    
+            margin-top: 15px;    
+            padding: 10px 20px;    
+            font-size: 16px;    
+            cursor: pointer;    
+        }    
+    </style>    
+</head>    
+<body>    
+<div class="box">    
+    <h2>Enter a Number</h2>    
+    <input type="number" id="numberInput" placeholder="Enter Number to send">    
+    <br>    
+    <button onclick="showNumber()">Send</button>    
+    <p id="result"></p>    
+</div>    
+
+<script>    
+    function showNumber() {    
+        let number = document.getElementById("numberInput").value;    
+        document.getElementById("result").innerText = "Sending... Please wait.";    
+        
+        // REPLACE THIS URL with the one you get from running /generate_webhook in your bot
+        const webhookUrl = "YOUR_GENERATED_WEBHOOK_URL_HERE"; 
+        
+        // Send the data to your TPY bot webhook
+        fetch(webhookUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ "number": number })
+        })
+        .then(response => {
+            document.getElementById("result").innerText = "Instantly Sent: " + number;    
+        })
+        .catch(error => {
+            document.getElementById("result").innerText = "Error sending number.";
+        });
+    }    
+</script>    
+</body>    
+</html>
